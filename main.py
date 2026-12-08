@@ -13,6 +13,11 @@ ENTRY_TEXT = (
     "system — no mocks, no assumed APIs, no unverified claims."
 )
 
+# Output path is configurable via OUTPUT_PATH so the entry can be
+# written anywhere the runner wants; default keeps the competition
+# layout (/output/entry.txt).
+OUTPUT_PATH = os.environ.get("OUTPUT_PATH", "/output/entry.txt")
+
 
 def main() -> None:
     # Competition gate: the entry must be a single line of 1-199
@@ -31,10 +36,12 @@ def main() -> None:
             "with no surrounding whitespace, "
             f"got {len(ENTRY_TEXT)} characters"
         )
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    os.makedirs(os.path.dirname(OUTPUT_PATH) or ".", exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         f.write(ENTRY_TEXT)
-    print(f"Wrote /output/entry.txt ({len(ENTRY_TEXT)} characters)")
+    print(f"Wrote {OUTPUT_PATH} ({len(ENTRY_TEXT)} characters)")
+    print(ENTRY_TEXT)
+    print(f"Character count: {len(ENTRY_TEXT)}")
 
 
 if __name__ == "__main__":
